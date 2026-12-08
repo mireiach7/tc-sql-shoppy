@@ -88,9 +88,15 @@ def main():
     conexion.executemany("INSERT INTO piezas VALUES (?, ?, ?, ?, ?)", piezas)
 
     # Suministros (3.000, sin repetir proveedor + pieza + fecha)
+    # 15 piezas tienen un único proveedor (para la vista de riesgo de la Parte III)
+    proveedor_unico = {
+        pieza: random.randint(1, 30) for pieza in random.sample(range(1, 101), 15)
+    }
     claves = set()
     while len(claves) < 3000:
-        claves.add((random.randint(1, 30), random.randint(1, 100), fecha_aleatoria()))
+        pieza = random.randint(1, 100)
+        prov = proveedor_unico.get(pieza, random.randint(1, 30))
+        claves.add((prov, pieza, fecha_aleatoria()))
     suministros = [
         (prov, pieza, fecha.isoformat(), random.randint(10, 500))
         for prov, pieza, fecha in sorted(claves)
@@ -107,4 +113,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
