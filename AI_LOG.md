@@ -12,11 +12,11 @@ He intentado ir haciendo las tareas paso a paso, ejecutando las consultas y comp
 
 | Parte | Quién la ha llevado | Nivel de IA (0-3) | Nº de prompts | ¿Lo podría repetir sin IA? |
 |---|---|---:|---|---|
-| I · Murder Mystery | Individual | 1 | Por completar | Sí, aunque necesitaría consultar algunas cosas |
-| II · Diseño del modelo | Individual | 1 | Por completar | En parte |
-| II · Esquema SQL | Individual | 2 | Por completar | En parte |
-| II · Datos sintéticos y tests | Individual | 2 | Por completar | En parte |
-| III · BigQuery | Individual | 2 | Por completar | En parte |
+| I · Murder Mystery | Individual | 1 | 1 | Sí, aunque necesitaría consultar algunas cosas |
+| II · Diseño del modelo | Individual | 1 | 1 | En parte |
+| II · Esquema SQL | Individual | 2 | 1 | En parte |
+| II · Datos sintéticos y tests | Individual | 2 | 1 | En parte |
+| III · BigQuery | Individual | 2 | 1 | En parte |
 
 ## Registro de prompts
 

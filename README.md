@@ -52,6 +52,28 @@ He trabajado en:
 - Revisión del coste estimado de las consultas.
 - Comparación entre SQLite y BigQuery.
 
+## Diagrama del modelo
+
+![Modelo de datos de Shoppy](docs/modelo_shoppy.png)
+
+## Proyecto de BigQuery
+
+- **ID del proyecto:** `shoppy-tc-mireia`
+- **Dataset:** `shoppy` (ubicación `EU`)
+- **Tablas:** `categorias`, `proveedores`, `piezas` y `suministros`
+- **Vistas:** `vw_suministros_detalle`, `vw_resumen_mensual_proveedor` y `vw_riesgo_proveedor_unico`
+
+## Cómo reproducir el proyecto
+
+1. Clonar el repositorio y entrar en la carpeta: `git clone https://github.com/mireiach7/tc-sql-shoppy.git`
+2. Instalar el entorno con `uv sync`. Instala las mismas versiones que indica `uv.lock`.
+3. Abrir los notebooks en VS Code y elegir como kernel el Python de la carpeta `.venv`.
+4. **Parte I:** ejecutar `01_Murder_Mystery.ipynb` con *Restart & Run All*.
+5. **Parte II:** ejecutar `02_Modelo_Shoppy.ipynb` con *Restart & Run All*. El notebook lanza `generar_datos.py`, que crea `data/shoppy.db` desde cero con una semilla fija, así que los datos son siempre los mismos.
+6. **Parte III:** ejecutar `03_Shoppy_BigQuery.ipynb` celda a celda, en orden. La primera vez se abre el navegador para iniciar sesión con Google. Para usar otro proyecto, hay que cambiar la variable `PROYECTO` de la primera celda de código.
+
+La carga de datos en BigQuery **añade** filas. Para repetirla hay que ejecutar antes `sql/bigquery/01_tablas.sql`, que vacía las tablas, y así evitar duplicados.
+
 ## Tecnologías utilizadas
 
 - Python
